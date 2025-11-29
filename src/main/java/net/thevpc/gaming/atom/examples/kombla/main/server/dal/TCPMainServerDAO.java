@@ -16,7 +16,7 @@ import java.util.Map;
 
 public class TCPMainServerDAO implements MainServerDAO{
     //    l : Listener pour communiquer avec le métier
-    //    c : Configuration de l'application (port, etc.)
+    //    c : Configuration de l'application (port)
     MainServerDAOListener l;
     AppConfig c ;
     //Q2
@@ -39,7 +39,7 @@ public class TCPMainServerDAO implements MainServerDAO{
             //ServerSocket s;
             try {
                 //s = new ServerSocket(port);
-                System.out.println("=== STARTING TCP SERVER on port: " + c.getServerPort() + " ===");
+                System.out.println("///STARTING TCP SERVER on port: " + c.getServerPort() + " ///");
                 startServer();
 
             } catch (IOException e) {

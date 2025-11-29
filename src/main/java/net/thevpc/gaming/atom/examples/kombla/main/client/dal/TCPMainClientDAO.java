@@ -45,7 +45,8 @@ public class TCPMainClientDAO implements MainClientDAO {
 
             // Envoi de la commande CONNECT
             outputStream.writeInt(ProtocolConstants.CONNECT);
-            outputStream.writeUTF(config.getPlayerName());
+            String playerName = config.getPlayerName();
+            outputStream.writeUTF(playerName == null ? "" : playerName);
             outputStream.flush();
 
             // Lecture de la réponse
@@ -260,6 +261,5 @@ public class TCPMainClientDAO implements MainClientDAO {
     public boolean isConnected() {
         return socket != null && !socket.isClosed() && socket.isConnected();
     }
-
 
 }
